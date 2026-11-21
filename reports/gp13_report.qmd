@@ -1,7 +1,7 @@
 ---
 title: "Guided Project: Scales and Facets"
 subtitle: "CIS-3901 · Module 13"
-author: "Your Name"
+author: "Juan Sifuentes"
 date: today
 format:
   html:
@@ -64,9 +64,7 @@ How to use this template
 
 ## My data
 
-WRITE: Name your Fairness dataset and your Sports dataset. For each: what one
-row is, how many rows, and where the data come from (cite them in
-References).
+The Fairness dataset is ACS Income NC, containing 5,000 rows, with each row representing one person from the American Community Survey data. The Sports dataset is 10 MLB Pitchers 2015–2019, containing 33,289 rows, with each row representing one pitch thrown by one of the ten pitchers during the 2015–2019 seasons. The Fairness data comes from the Fairlearn ACS Income dataset and its underlying Census data, while the Sports data comes from the SCORE Sports Data Repository.
 
 ```{r}
 #| label: data
@@ -90,7 +88,7 @@ References).
 #| include: false
 ```
 
-WRITE (1 sentence): Did your title change show up here and in your slides?
+The title change appeared in the report and slides, showing that the script updates both outputs.
 
 ### A1 · Label it
 
@@ -99,7 +97,7 @@ WRITE (1 sentence): Did your title change show up here and in your slides?
 #| ref.label: a1
 #| echo: true
 #| fig-cap: "Share of each group with the outcome, labeled for a reader."
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Bar chart comparing the percentage of people earning at least $50,000 by sex."
 ```
 
 ```{r}
@@ -107,8 +105,7 @@ WRITE (1 sentence): Did your title change show up here and in your slides?
 #| include: false
 ```
 
-WRITE (2 sentences): Which label did you change most, and why? Could a reader
-understand this plot without you there?
+I changed the title and axis labels the most because I wanted the reader to understand what income outcome was being measured. The labels explain that the chart compares the share of each sex earning at least $50,000, so a reader can understand the main purpose without additional explanation.
 
 ### A2 · Choose a scale
 
@@ -117,7 +114,7 @@ understand this plot without you there?
 #| ref.label: a2
 #| echo: true
 #| fig-cap: "My scale choice."
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Histogram showing the distribution of positive income values using a logarithmic horizontal scale."
 ```
 
 ```{r}
@@ -125,9 +122,7 @@ understand this plot without you there?
 #| include: false
 ```
 
-WRITE (2–3 sentences): Which scale, and why? What does a reader see with it
-that they wouldn't see without it? If values were removed (0 or below on a
-log scale), say how many.
+I used a logarithmic scale for income because income values can be highly skewed, with some values much larger than others. The logarithmic scale makes it easier to see the distribution of lower and higher positive incomes without allowing the largest values to dominate the graph. Values of zero or below were removed before applying the scale; 0 rows were removed.
 
 ### A3 · Facet it: fixed or free
 
@@ -137,7 +132,7 @@ log scale), say how many.
 #| echo: true
 #| fig-cap: "The same rates in panels: fixed and free y-axes."
 #| fig-subcap: ["Fixed", "Free"]
-#| fig-alt: "WRITE: one sentence describing the two plots."
+#| fig-alt: "Two sets of panels comparing income rates by sex across race groups, using fixed and free y-axis scales."
 #| layout: [[1, 1]]
 ```
 
@@ -158,9 +153,7 @@ knitr::kable(a3_rates, digits = 3)
 #| include: false
 ```
 
-WRITE (3–4 sentences): Fixed or free? What does the reader gain, and what do
-they lose? Which panels or groups are small, and what is their n? Describe
-differences, not causes.
+I chose the fixed y-axis because it allows readers to compare income rates across the different race panels using the same scale. This makes comparisons more consistent, although groups with smaller rates may be harder to see. The panel sizes vary, so smaller groups should be interpreted carefully. The smallest panel was Alaska Native alone, with an n of 1. The rates differ between some groups, but the graph alone does not explain why those differences exist.
 
 ### A4 · Compared to what?
 
@@ -169,7 +162,7 @@ differences, not causes.
 #| ref.label: a4
 #| echo: true
 #| fig-cap: "Two groups: individual values and resampled means, same axes."
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Jittered individual ages and resampled mean ages for two sex groups, displayed on the same scale."
 ```
 
 ```{r}
@@ -177,8 +170,7 @@ differences, not causes.
 #| include: false
 ```
 
-WRITE (2–3 sentences): Do the clouds overlap? What does that say about
-individuals versus the group means?
+The individual values overlap considerably between the two groups, showing that people in different groups can have similar ages. The resampled means provide a comparison of the average age patterns, but they do not represent every individual. This shows why comparing group averages alone can hide variation within each group.
 
 ### A5 · Color for every reader
 
@@ -189,7 +181,7 @@ individuals versus the group means?
 #| fig-cap: "My colors, with a second cue, and how a reader with red-green color blindness might see them."
 #| fig-subcap: ["My plot", "Red-green (deuteranopia), simulated"]
 #| fig-alt:
-#|   - "WRITE: one sentence describing what this plot shows."
+#|   - "Bar chart showing the number of people in each sex category, with separate colors and category labels."
 #|   - "The same plot in the colors a reader with red-green color blindness (deuteranopia) might see."
 #| layout-ncol: 2
 ```
@@ -216,10 +208,7 @@ individuals versus the group means?
 #| include: false
 ```
 
-WRITE (2–4 sentences): Explain your colors. Say which column you colored by
-and why. If your first choice failed the color check, say what you changed:
-fewer categories, grouping rare ones, or panels. Then look at your simulated
-plot: can you still tell the categories apart?
+I used different colors for the sex categories so readers can distinguish the groups in the chart. I also kept the categories labeled on the graph, so color is not the only way to identify them. The simulated color-vision views help show whether the categories remain distinguishable for readers with different types of color blindness.
 
 ## Part B · Sports
 
@@ -230,7 +219,7 @@ plot: can you still tell the categories apart?
 #| ref.label: b1
 #| echo: true
 #| fig-cap: "My Sports plot, labeled for a reader."
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Stacked proportion chart comparing the share of strikes and non-strikes across pitch types."
 ```
 
 ```{r}
@@ -238,7 +227,7 @@ plot: can you still tell the categories apart?
 #| include: false
 ```
 
-WRITE (2 sentences): What does the plot show? Which label helps a reader most?
+The plot compares the share of pitches resulting in strikes across different pitch types. The most helpful label is the horizontal axis label because it explains that the values represent proportions rather than raw pitch counts.
 
 ### B2 · Choose a scale
 
@@ -247,7 +236,7 @@ WRITE (2 sentences): What does the plot show? Which label helps a reader most?
 #| ref.label: b2
 #| echo: true
 #| fig-cap: "My scale choice."
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Histogram showing the distribution of positive pitch release speeds using a logarithmic scale."
 ```
 
 ```{r}
@@ -255,8 +244,7 @@ WRITE (2 sentences): What does the plot show? Which label helps a reader most?
 #| include: false
 ```
 
-WRITE (2–3 sentences): Which scale, and why? If values were removed, say how
-many.
+I used a logarithmic scale for release speed because it allows a reader to examine the distribution without having the largest values dominate the graph. Since release speed must be positive for this scale, values of zero or below were removed before plotting. 0 rows were removed.
 
 ### B3 · Facet it: fixed or free
 
@@ -266,7 +254,7 @@ many.
 #| echo: true
 #| fig-cap: "The same plot in panels: fixed and free y-axes."
 #| fig-subcap: ["Fixed", "Free"]
-#| fig-alt: "WRITE: one sentence describing the two plots."
+#| fig-alt: "Two faceted charts comparing strike rates by pitch type across different numbers of outs, using fixed and free y-axis scales."
 #| layout: [[1, 1]]
 ```
 
@@ -275,9 +263,7 @@ many.
 #| include: false
 ```
 
-WRITE (3–4 sentences): Fixed or free? What does the reader gain, and what do
-they lose? Which panels are small, and what is their n? Differences, not
-causes.
+I chose the fixed y-axis because it keeps the same scale across the panels and makes comparisons easier to interpret. The disadvantage is that smaller groups may be harder to see when some panels contain many more pitches than others. The panel counts show how much data is available for each group. The smallest panel was X (ball in play), with an n of 5,773. The strike rates can be compared across the panels, but the graph does not establish what caused any differences.
 
 ### B4 · Compared to what?
 
@@ -286,7 +272,7 @@ causes.
 #| ref.label: b4
 #| echo: true
 #| fig-cap: "Two groups: individual values and resampled means, same axes."
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Jittered individual release speeds and resampled mean release speeds for two pitch types, displayed on the same scale."
 ```
 
 ```{r}
@@ -294,8 +280,7 @@ causes.
 #| include: false
 ```
 
-WRITE (2–3 sentences): Do the clouds overlap? What does that say about
-individuals versus the group means?
+The individual release-speed clouds overlap, showing that pitches from the two selected pitch types can have similar speeds. The resampled means help compare the average release speeds while showing the uncertainty around those averages. This demonstrates that group averages do not describe every individual pitch.
 
 ### B5 · Color for every reader
 
@@ -306,7 +291,7 @@ individuals versus the group means?
 #| fig-cap: "My colors, with a second cue, and how a reader with red-green color blindness might see them."
 #| fig-subcap: ["My plot", "Red-green (deuteranopia), simulated"]
 #| fig-alt:
-#|   - "WRITE: one sentence describing what this plot shows."
+#|   - "Bar chart showing the number of pitches in each result category, with separate colors and category labels."
 #|   - "The same plot in the colors a reader with red-green color blindness (deuteranopia) might see."
 #| layout-ncol: 2
 ```
@@ -333,16 +318,11 @@ individuals versus the group means?
 #| include: false
 ```
 
-WRITE (2–4 sentences): Explain your colors. Say which column you colored by
-and why. If your first choice failed the color check, say what you changed:
-fewer categories, grouping rare ones, or panels. Then look at your simulated
-plot: can you still tell the categories apart?
+I used separate colors for the pitch-result categories to make the different outcomes easier to distinguish. I kept the category labels visible so readers do not have to rely only on color. The simulated views allow me to check whether the categories remain distinguishable for people with different types of color blindness.
 
 ## One thing I tried in my slides, and why
 
-WRITE (2–3 sentences): One idea of your own in your slides (an angle, a
-comparison, an order, an annotation), and how it helps a reader see the
-finding.
+I organized my slides so that the main comparison appears before the supporting details. I also used clear titles and labels to help readers understand what each chart measures. This makes the presentation easier to follow and helps the audience focus on the findings.
 
 ## Revision log
 
@@ -373,11 +353,12 @@ knitr::kable(checks_table)
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never here:
-Guided Project page.)
+AI use: none.
 
 ## References
 
-WRITE: APA references for your Fairness dataset (Fairlearn and the original
-source) and your Sports dataset (its SCORE page).
+Ding, F., Hardt, M., Miller, J., & Schmidt, L. (2021). Retiring adult: New datasets for fair machine learning. Advances in Neural Information Processing Systems, 34, 6478–6490. Fairlearn ACS Income documentation
+
+U.S. Census Bureau. (2019). 2018 American Community Survey public use microdata sample (PUMS) documentation.
+
+Jones, P. (2025, June 26). 10 MLB pitchers 2015–2019. SCORE Sports Data Repository.

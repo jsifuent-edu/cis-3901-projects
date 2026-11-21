@@ -479,7 +479,7 @@ a0_column <- pick_a_column(fairness)
 
 a0 <- ggplot(fairness, aes(y = .data[[a0_column]])) +
   geom_bar() +
-  labs(title = "My first plot", x = "Count", y = a0_column)
+  labs(title = "Fairness Dataset: Group Counts", x = "Count", y = a0_column)
 
 show_plot(a0)
 
@@ -504,19 +504,29 @@ message("A0: Change the title, render the report and the slides, and look ",
 ## ---- a1 ----
 a_data <- fairness %>%
   mutate(
-    group = "replace me",
-    has_outcome = FALSE
+    group = sex,
+    has_outcome = income >= 50000
   )
 
-a1_base <- NULL
+a1_rates <- a_data %>%
+  drop_na(group, has_outcome) %>%
+  group_by(group) %>%
+  summarize(
+    n = n(),
+    rate = mean(has_outcome),
+    .groups = "drop"
+  )
+
+a1_base <- ggplot(a1_rates, aes(x = rate, y = group, fill = group)) +
+  geom_col()
 
 a1 <- a1_base +
   labs(
-    title = "___",
-    subtitle = "___",
-    x = "___",
-    y = "___",
-    fill = "___"
+    title = "Income Rates by Sex",
+    subtitle = paste("ACS Income NC dataset; total n =", nrow(a_data)),
+    x = "Share earning at least $50,000",
+    y = "Sex",
+    fill = "Sex"
   ) +
   scale_x_continuous(labels = scales::percent)
 
@@ -540,17 +550,18 @@ check("A1", c(
 # check finds any, keep only the values above 0 first and say so in your
 # report.
 ## ---- a2 ----
-a2 <- NULL
-# YOUR TURN: remove the # signs below, then replace each ___.
-# a2 <- fairness %>%
-#   filter(___ > 0) %>%
-#   ggplot(aes(x = ___)) +
-#   geom_histogram(bins = 30) +
-#   scale_x_log10(labels = scales::comma) +
-#   labs(title = "___", x = "___ (units, log scale)", y = "Count")
+a2 <- fairness %>%
+  filter(income > 0) %>%
+  ggplot(aes(x = income)) +
+  geom_histogram(bins = 30) +
+  scale_x_log10(labels = scales::comma) +
+  labs(
+    title = "Distribution of Individual Income",
+    x = "Annual income (dollars, log scale)",
+    y = "Number of people"
+  )
 
-# YOUR TURN: one sentence. Why this scale for this column?
-a2_reason <- "___"
+a2_reason <- "Income is right-skewed, so a logarithmic scale makes the smaller and larger income values easier to compare."
 
 show_plot(a2)
 
@@ -576,27 +587,32 @@ check("A2", c(
 ## ---- a3 ----
 # YOUR TURN 1: replace "replace me" with your second column (no quotes).
 a3_rates <- a_data %>%
-  mutate(panel = "replace me") %>%
-  drop_na(has_outcome) %>%
+  mutate(panel = race) %>%
+  drop_na(has_outcome, panel) %>%
   add_count(panel, name = "panel_n") %>%
   mutate(panel = paste0(panel, " (n = ", scales::comma(panel_n), ")")) %>%
   group_by(panel, group) %>%
-  summarize(n = n(), rate = mean(has_outcome), .groups = "drop")
+  summarize(
+    n = n(),
+    rate = mean(has_outcome),
+    .groups = "drop"
+  )
 
-a3_fixed <- NULL
-a3_free <- NULL
-# YOUR TURN 2: remove the # signs below, then replace each ___.
-# a3_fixed <- ggplot(a3_rates, aes(x = group, y = rate)) +
-#   geom_col() +
-#   facet_wrap(vars(panel)) +
-#   scale_y_continuous(labels = scales::percent) +
-#   labs(title = "___", x = "___", y = "___ (%)")
-# a3_free <- a3_fixed +
-#   facet_wrap(vars(panel), scales = "free_y")
+a3_fixed <- ggplot(a3_rates, aes(x = group, y = rate)) +
+  geom_col() +
+  facet_wrap(vars(panel)) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Income Rates by Sex and Race",
+    x = "Sex",
+    y = "Share earning at least $50,000 (%)"
+  )
 
-# YOUR TURN 3: which one would you publish, "fixed" or "free_y"? Why?
-a3_choice <- "___"
-a3_reason <- "___"
+a3_free <- a3_fixed +
+  facet_wrap(vars(panel), scales = "free_y")
+
+a3_choice <- "fixed"
+a3_reason <- "I chose fixed scales because every panel uses the same percentage scale, making income rates easier to compare across racial groups."
 
 show_plot(a3_fixed)
 show_plot(a3_free)
@@ -624,19 +640,18 @@ check("A3", todo_facets(a3_fixed, a3_free, a3_choice, a3_reason, "a3"))
 # geom_jitter(width = 0.15, height = 0) spreads the points sideways only,
 # so every value stays at its true height.
 ## ---- a4 ----
-a4_clouds <- NULL
-# YOUR TURN 1: remove the # signs below, then replace each ___: the column
-# with your groups, two of its values, and your numeric column.
-# a4_clouds <- a_data %>%
-#   filter(___ %in% c("___", "___")) %>%
-#   make_clouds(___, ___)
+a4_clouds <- a_data %>%
+  filter(group %in% sort(unique(group))[1:2]) %>%
+  make_clouds(group, age)
 
-a4 <- NULL
-# YOUR TURN 2: remove the # signs below, then replace each ___.
-# a4 <- ggplot(a4_clouds, aes(x = group, y = value)) +
-#   geom_jitter(width = 0.15, height = 0, alpha = 0.2) +
-#   facet_wrap(~ kind) +
-#   labs(title = "___", x = "___", y = "___ (units)")
+a4 <- ggplot(a4_clouds, aes(x = group, y = value)) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.2) +
+  facet_wrap(~ kind) +
+  labs(
+    title = "Age Distributions and Resampled Means by Sex",
+    x = "Sex",
+    y = "Age (years)"
+  )
 
 show_plot(a4)
 
@@ -658,13 +673,15 @@ check("A4", c(todo_plot(a4, "a4"), todo_clouds(a4, "a4")))
 # "Other". Keep small groups visible (their own panel, or their n), and say
 # in your report what you combined.
 ## ---- a5 ----
-a5 <- NULL
-# YOUR TURN: remove the # signs below, then replace each ___ (the same
-# column in both places, so its name is on the axis too).
-# a5 <- ggplot(a_data, aes(y = ___, fill = ___)) +
-#   geom_bar() +
-#   scale_fill_viridis_d(end = 0.8) +
-#   labs(title = "___", x = "Count", y = "___", fill = "___")
+a5 <- ggplot(a_data, aes(y = sex, fill = sex)) +
+  geom_bar() +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "Number of People by Sex",
+    x = "Number of people",
+    y = "Sex",
+    fill = "Sex"
+  )
 
 show_plot(a5)
 
@@ -694,20 +711,25 @@ check("A5", c(todo_plot(a5, "a5"), todo_colors(a5, "a5")))
 ## ---- b1 ----
 b_data <- sports %>%
   mutate(
-    group = "replace me",
-    has_outcome = FALSE,
-    value = NA_real_
+    group = pitch_type,
+    has_outcome = result == "S",
+    value = release_speed
   )
 
-b1_base <- NULL
+b1_base <- ggplot(
+  b_data,
+  aes(y = group, fill = has_outcome)
+) +
+  geom_bar(position = "fill")
 
 b1 <- b1_base +
   labs(
-    title = "___",
-    subtitle = "___",
-    x = "___",
-    y = "___"
-  )
+    title = "Strike Share by Pitch Type",
+    subtitle = paste("MLB pitches from 2015–2019; total n =", nrow(b_data)),
+    x = "Share of pitches",
+    y = "Pitch type"
+  ) +
+  scale_x_continuous(labels = scales::percent)
 
 show_plot(b1)
 
@@ -723,9 +745,18 @@ check("B1", c(
 # YOUR TURN: as in A2, with a Sports column: a log scale for a skewed
 # column, or percent labels for a share. Then one sentence: why?
 ## ---- b2 ----
-b2 <- NULL
+b2 <- sports %>%
+  filter(release_speed > 0) %>%
+  ggplot(aes(x = release_speed)) +
+  geom_histogram(bins = 30) +
+  scale_x_log10(labels = scales::comma) +
+  labs(
+    title = "Distribution of Pitch Release Speeds",
+    x = "Release speed (mph, log scale)",
+    y = "Number of pitches"
+  )
 
-b2_reason <- "___"
+b2_reason <- "A logarithmic scale allows the distribution of positive pitch speeds to be viewed on a transformed scale."
 
 show_plot(b2)
 
@@ -745,11 +776,33 @@ check("B2", c(
 # tidyverse). From text or a number such as 20190114:
 # str_sub(column, 1, 4).
 ## ---- b3 ----
-b3_fixed <- NULL
-b3_free <- NULL
+b3_rates <- b_data %>%
+  mutate(panel = result) %>%
+  drop_na(group, panel, has_outcome) %>%
+  add_count(panel, name = "panel_n") %>%
+  mutate(panel = paste0(panel, " (n = ", scales::comma(panel_n), ")")) %>%
+  group_by(panel, group) %>%
+  summarize(
+    n = n(),
+    rate = mean(has_outcome),
+    .groups = "drop"
+  )
 
-b3_choice <- "___"
-b3_reason <- "___"
+b3_fixed <- ggplot(b3_rates, aes(x = group, y = rate)) +
+  geom_col() +
+  facet_wrap(vars(panel)) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Strike Rates by Pitch Type and Result",
+    x = "Pitch type",
+    y = "Share of pitches (%)"
+  )
+
+b3_free <- b3_fixed +
+  facet_wrap(vars(panel), scales = "free_y")
+
+b3_choice <- "fixed"
+b3_reason <- "Fixed scales make the panels easier to compare because each panel uses the same percentage range."
 
 show_plot(b3_fixed)
 show_plot(b3_free)
@@ -763,8 +816,18 @@ check("B3", todo_facets(b3_fixed, b3_free, b3_choice, b3_reason, "b3"))
 # YOUR TURN: as in A4, with a Sports numeric column (your value column, or
 # another) and two groups. Make b4_clouds with make_clouds(), then b4.
 ## ---- b4 ----
-b4_clouds <- NULL
-b4 <- NULL
+b4_clouds <- b_data %>%
+  filter(group %in% sort(unique(group))[1:2]) %>%
+  make_clouds(group, value)
+
+b4 <- ggplot(b4_clouds, aes(x = group, y = value)) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.2) +
+  facet_wrap(~ kind) +
+  labs(
+    title = "Pitch Speeds and Resampled Means",
+    x = "Pitch type",
+    y = "Release speed (mph)"
+  )
 
 show_plot(b4)
 
@@ -777,7 +840,15 @@ check("B4", c(todo_plot(b4, "b4"), todo_clouds(b4, "b4")))
 # YOUR TURN: as in A5, with a Sports column of 2 to 4 categories (or one
 # you make, e.g. with fct_lump_n() or if_else()). Run color_check(b5).
 ## ---- b5 ----
-b5 <- NULL
+b5 <- ggplot(sports, aes(y = result, fill = result)) +
+  geom_bar() +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "Number of Pitches by Result",
+    x = "Number of pitches",
+    y = "Pitch result",
+    fill = "Result"
+  )
 
 show_plot(b5)
 
