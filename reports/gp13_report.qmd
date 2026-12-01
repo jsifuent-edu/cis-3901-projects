@@ -14,13 +14,10 @@ execute:
   message: false
 ---
 
-::: {.callout-important}
+::: callout-important
 ## Edit the code in the script. The report and the slides only read it.
 
-The code lives in `scripts/gp13_scales_facets.R`. Your words (findings,
-headlines, limits) live in the report and the slides. Keep the code chunks
-here empty: on render, each one runs the script's code, so code typed into
-them is ignored. Fix the code in the script.
+The code lives in `scripts/gp13_scales_facets.R`. Your words (findings, headlines, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script's code, so code typed into them is ignored. Fix the code in the script.
 :::
 
 ```{r}
@@ -49,6 +46,7 @@ knitr::read_chunk("scripts/gp13_scales_facets.R")
 #| include: false
 ```
 
+```{=html}
 <!--
 How to use this template
 - Replace every line that starts with "WRITE:" with your own sentences.
@@ -61,6 +59,7 @@ How to use this template
 - Draft: tasks 0-5 with your WRITE answers. Final: revise with Module 14's
   ideas and fill in the Revision log near the end.
 -->
+```
 
 ## My data
 
@@ -105,7 +104,7 @@ The title change appeared in the report and slides, showing that the script upda
 #| include: false
 ```
 
-I changed the title and axis labels the most because I wanted the reader to understand what income outcome was being measured. The labels explain that the chart compares the share of each sex earning at least $50,000, so a reader can understand the main purpose without additional explanation.
+I changed the title and axis labels the most because I wanted the reader to understand what income outcome was being measured. The labels explain that the chart compares the share of each sex earning at least \$50,000, so a reader can understand the main purpose without additional explanation.
 
 ### A2 · Choose a scale
 
@@ -328,14 +327,13 @@ I organized my slides so that the main comparison appears before the supporting 
 
 <!-- Leave this empty for the draft; the page renders with it empty. -->
 
-Fill this in for the final: three to five changes to your report or slides.
-For each: what changed, why, and which idea from Module 14 it uses.
+Fill this in for the final: three to five changes to your report or slides. For each: what changed, why, and which idea from Module 14 it uses.
 
 | Change | Why | Module 14 idea |
-|---|---|---|
-| | | |
-| | | |
-| | | |
+|--------|-----|----------------|
+|        |     |                |
+|        |     |                |
+|        |     |                |
 
 ## Checks
 
