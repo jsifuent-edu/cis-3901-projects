@@ -1,7 +1,7 @@
 ---
 # WRITE: What is this about, and who made it? (a title that names your topic)
-title: "WRITE: your title"
-author: "Your Name"
+title: "Guided Project: Scales and Facets"
+author: "Juan Sifuentes"
 format:
   revealjs:
     embed-resources: true
@@ -79,17 +79,21 @@ slide after the kickoff. -->
 
 <!-- One sentence, naming the groups you compare. -->
 
-WRITE: your question, naming the groups you compare.
+How does income differ between men and women across racial groups, and how does the percentage of people earning over $50,000 vary across age groups?
 
 ## Data
 
 <!-- Where it's from, what one row is, how many rows. -->
 
-WRITE: where the data are from and what one row is. My Fairness file has
+The Fairness dataset comes from ACS Income NC and contains information about individuals, including age, sex, race, and income. Each row represents one person.
+
+The Sports dataset is called 10 MLB Pitchers 2015–2019 and contains baseball pitch data. Each row represents one pitch.
+
+My Fairness file has
 `r scales::comma(nrow(fairness))` rows; my Sports file has
 `r scales::comma(nrow(sports))` rows.
 
-## WRITE: your headline
+## Income differences across demographic groups reveal patterns in earnings.
 
 <!-- State the finding in one sentence as this slide's heading, then the
 figure. By default it shows your A3 plot, the version you chose. -->
@@ -97,7 +101,7 @@ figure. By default it shows your A3 plot, the version you chose. -->
 ```{r}
 #| label: fig-headline
 #| ref.label: a3-chosen
-#| fig-alt: "WRITE: one sentence describing what this plot shows."
+#| fig-alt: "Bar charts compare the percentage of people earning at least $50,000 by sex within each racial group."
 ```
 
 ## What it shows, and its limits
@@ -105,13 +109,14 @@ figure. By default it shows your A3 plot, the version you chose. -->
 <!-- Differences, not causes; provenance, small groups, what the data can't
 tell us. -->
 
-- WRITE: the difference the figure shows (differences, not causes).
-- WRITE: where the data come from, which groups are small (their n), and
-  what the data can't tell us.
+- The figures compare income patterns across sex, race, and age groups. They show differences in earnings but do not prove that race, sex, or age causes those differences.
+- The Fairness dataset comes from ACS Income NC and contains 5,000 individuals. Smaller racial groups may have less reliable comparisons. The Sports dataset contains 33,289 pitches from 10 MLB pitchers between 2015 and 2019. The data cannot represent every baseball pitcher or explain why certain results occurred.
 
 ## Sources and AI use
 
 <!-- Data citation; one-line AI statement (or "none"). -->
 
-- WRITE: data citation (APA), for each dataset you show.
-- WRITE: "AI use: I used [tool] to [what for]." or "AI use: none."
+- U.S. Census Bureau. American Community Survey (ACS) Income Data.
+- Fairlearn. Fairness in Machine Learning.
+- SCORE. 10 MLB Pitchers 2015–2019 dataset download page.
+- AI use: none
