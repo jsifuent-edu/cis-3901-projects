@@ -1,0 +1,121 @@
+---
+# WRITE: What is this about, and who made it? (a title that names your topic)
+title: "Comparing MLB Pitch Types and Performance"
+author: "Juan Sifuentes"
+format:
+  revealjs:
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!--
+About 5–7 slides that show a finding (about one minute each). Copy a `##`
+block to add one. Speaker notes are public: leave them out.
+
+Edit the code in the script. The report and the slides only read it.
+- The code lives in scripts/cp_sports.R. No code is pasted here: code
+  typed into a chunk here is ignored on render (the chunk runs the
+  script's code). Fix figures in the script.
+- A figure appears by naming its chunk: copy a figure chunk below and
+  change ref.label to the chunk's name in the script (fig1 ... fig4).
+- Replace each WRITE: line with your own words, and each fig-alt with one
+  sentence on what the reader should see in YOUR figure.
+-->
+
+```{r}
+#| label: project-root
+#| include: false
+# The slides run from presentations/; this makes the code run from the
+# project folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+knitr::read_chunk("scripts/cp_sports.R")
+```
+
+```{r}
+#| label: run-script
+#| include: false
+#| ref.label:
+#|   - setup
+#|   - helpers
+#|   - data
+#|   - move1
+#|   - move2
+#|   - move3
+#|   - prepared
+#|   - fig1
+#|   - fig2
+#|   - fig3
+#|   - fig4
+#|   - pathb
+```
+
+## Question(s)
+
+<!-- Your questions, naming the outcome and the groups compared. -->
+
+1. How does the percentage of pitches recorded as strikes differ across pitch types?
+2. How does release speed vary across different pitch types?
+
+## Data
+
+<!-- Where it's from, what one row is, how many rows, what you made or
+filtered. -->
+
+The data come from the SCORE Sports Data Repository's 10 MLB Pitchers 2015–2019 dataset. Each row represents one recorded pitch thrown by one of 10 MLB pitchers between 2015 and 2019. My file has
+`r scales::comma(nrow(sports))` rows; after my data moves,
+`r scales::comma(nrow(prepared))`.
+
+## Strike Rates Differ Across Pitch Types
+
+<!-- State the finding in one sentence as this slide's heading, then the
+figure. -->
+
+```{r}
+#| label: finding-1
+#| ref.label: fig1
+#| fig-alt: "A horizontal bar chart comparing the percentage of pitches recorded as strikes across pitch types."
+```
+
+## Pitch Release Speeds Have a Wide Distribution
+
+```{r}
+#| label: finding-2
+#| ref.label: fig2
+#| fig-alt: "A histogram showing the distribution of recorded pitch release speeds."
+```
+
+## Release-Speed Distributions Vary by Pitch Type
+
+<!-- Two questions? You can remove this slide. -->
+
+```{r}
+#| label: finding-3
+#| ref.label: fig3
+#| fig-alt: "Separate histograms comparing release-speed distributions across different pitch types."
+```
+
+## What it shows, and its limits
+
+<!-- Differences, not causes; small groups; what the data can't tell us. -->
+
+- The figures show differences in strike percentages and release speeds across pitch types, but they do not prove that pitch type causes a particular result.
+- Some pitch types have fewer recorded pitches, making their comparisons less reliable. The dataset only includes 10 pitchers from 2015–2019 and does not account for every factor affecting a pitch, such as the batter, game situation, or pitch count.
+
+## Why it matters
+
+These comparisons help show how different pitch types vary in performance and speed. Understanding these patterns can help explain why pitchers use different pitches during baseball games.
+
+## Sources and AI use
+
+<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
+
+- CORE Sports Data Repository. (n.d.). *10 MLB Pitchers 2015–2019*. https://data.scorenetwork.org/baseball/mlb_ten_pitchers_statcast.html
+- I did not use AI for this project. How I worked through problems: I used the example of previous projects

@@ -1,0 +1,218 @@
+---
+title: "Challenge Project: Sports Data"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Juan Sifuentes"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+::: {.callout-important}
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/cp_sports.R`. Your words (questions, findings,
+limits) live in the report and the slides. Keep the code chunks here empty:
+on render, each one runs the script's code, so code typed into them is
+ignored. Fix the code in the script.
+:::
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk("scripts/cp_sports.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+
+## Questions
+
+1. How does the percentage of pitches recorded as strikes differ across pitch types?
+2. How does release speed vary across different pitch types?
+
+### Changes from my approved proposal
+
+I kept my original question about pitch types and their results. I added a comparison of release speeds to examine another difference between pitch types.
+
+## Data
+
+The data come from the SCORE Sports Data Repository dataset, *10 MLB Pitchers 2015–2019*. The dataset contains 33,289 rows and 7 columns. Each row represents one pitch thrown by one of 10 MLB pitchers between 2015 and 2019. The data include the pitcher's name, pitch type, pitch result, release speed, and other information. The result column identifies balls (B), strikes (S), and pitches put in play (X).
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it: I created a TRUE/FALSE variable identifying pitches recorded as strikes. This allows me to calculate and compare strike percentages across pitch types.
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it: I removed records with missing pitch types or results. This makes sure the strike-rate comparison uses complete information.
+
+### Data move 3
+
+```{r}
+#| label: move3
+```
+
+What it does and why my question needs it: I organized pitch types by frequency. This makes the pitch categories easier to compare in the figures.
+
+```{r}
+#| label: prepared
+#| include: false
+```
+
+## Figures
+
+### Figure 1: Strike Rates Differ Across Pitch Types
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "Horizontal bars compare the percentage of pitches recorded as strikes across pitch types, with sample sizes."
+```
+
+Grammar line: I used a horizontal bar chart to compare the percentage of pitches recorded as strikes across pitch types.
+
+What it shows: The figure shows the strike percentage for each pitch type and includes the number of pitches in each group.
+
+### Figure 2: Pitch Release Speeds Have a Wide Distribution
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "A histogram displays the distribution of positive pitch release speeds using a logarithmic horizontal scale."
+```
+
+Grammar line: I used a histogram with a logarithmic scale to display the distribution of pitch release speeds.
+
+What it shows: The figure shows how frequently different release speeds occur among the recorded pitches.
+
+### Figure 3: Release-Speed Distributions Vary by Pitch Type
+
+```{r}
+#| label: fig3
+#| echo: false
+#| fig-alt: "Separate histograms compare release-speed distributions across different pitch types."
+```
+
+Grammar line: I used separate panels to compare release-speed distributions across pitch types.
+
+What it shows: The figure allows readers to compare the speed distributions for different pitch types while keeping the panels on the same scale.
+
+### Figure 4: Individual Pitch Speeds Compared with Resampled Means
+
+<!-- Figure 4 is optional: delete this section if you don't use it. -->
+
+```{r}
+#| label: fig4
+#| echo: false
+#| fig-alt: "Two panels compare individual release speeds and resampled average speeds for the two most common pitch types."
+```
+
+Grammar line: I used individual data points and resampled means to compare release speeds for the two most frequently recorded pitch types.
+
+What it shows: The figure compares individual pitch speeds with 200 resampled averages, showing how much the averages may vary.
+
+## Integrity audit
+
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|---|---|---|---|
+|Figure 1 |I4, I6 |Added sample sizes and percentage labels |Makes strike rates easier to compare |
+|Figure 2 |I4, I1 |Used a logarithmic scale	 |Makes the distribution easier to examine |
+|Figure 3 |I4, D3 |Separated pitch types into panels |Makes distributions easier to compare |
+|Figure 4 |I4, D3 |Compared individual values and resampled means |Shows variation and uncertainty |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig1]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "A bar chart showing the original number of pitches recorded for each pitch type."
+#|   - "A horizontal bar chart comparing the percentage of pitches recorded as strikes across pitch types."
+```
+
+How the change alters what a reader sees: The original figure showed the number of pitches in each category. The final figure compares strike percentages instead of raw counts, making it easier to compare pitch outcomes across pitch types.
+
+## Limits
+
+The figures show differences in strike percentages and release speeds across pitch types, but they do not prove that pitch type causes a particular result. Some pitch types may have fewer recorded pitches, making their percentages less reliable. The dataset also represents only the pitchers and seasons included in the course data. Other factors, such as the batter, pitcher, count, and game situation, can influence pitch outcomes.
+
+## Why it matters
+
+Understanding how pitch types differ in strike rates and release speeds can help explain why pitchers use different pitches during games. These comparisons show how data can help identify patterns in baseball performance.
+
+## Sources
+
+Jones, P. (2025, June 26). *10 MLB Pitchers 2015–2019*. SCORE Sports Data Repository. https://data.scorenetwork.org/baseball/mlb_ten_pitchers_statcast.html
+
+## Acknowledgments
+
+Dr.Ariel Cintrón-Arias
+
+## AI use
+
+I did not use AI for this project. How I worked through problems: I used the example of previous projects
