@@ -1,0 +1,192 @@
+---
+title: "Challenge Project: Fairness Data"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Juan Sifuentes"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+::: {.callout-important}
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/cp_fairness.R`. Your words (questions, findings,
+limits) live in the report and the slides. Keep the code chunks here empty:
+on render, each one runs the script's code, so code typed into them is
+ignored. Fix the code in the script.
+:::
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk("scripts/cp_fairness.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+
+## Questions
+
+1. Does the difference in income between men and women stay the same across racial groups, using the percentage of each group earning at least $50,000?
+2. How does the share of people earning at least $50,000 differ across age bands?
+
+### Changes from my approved proposal
+
+1. None
+2. The second question was revised to compare income across age bands instead of examining the relationship between age and income generally.
+
+## Data
+
+The dataset comes from the U.S. Census Bureau American Community Survey and the Fairlearn package. Each row represents one person. The original dataset contains 5,000 people and 12 columns. After creating income categories and age bands and preparing the data for analysis, 4,952 people remained.
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it: Created a new variable called over_50k to identify people earning at least $50,000. Also created six age bands: 18–24, 25–34, 35–44, 45–54, 55–64, and 65+. These changes allow me to compare income across sex, race, and age groups.
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it: Removed records that did not have a valid age band or were missing income, sex, or race information. This makes sure the comparisons use people with the information needed for the analysis. A total of 48 records were excluded.
+
+### Data move 3
+
+```{r}
+#| label: move3
+```
+
+What it does and why my question needs it: WRITE:
+
+```{r}
+#| label: prepared
+#| include: false
+```
+
+## Figures
+
+### Income differences between men and women vary across racial groups.
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "Bar charts compare the percentage of men and women earning at least $50,000 across nine racial groups, with sample sizes displayed."
+```
+
+Grammar line: I used position and length to compare the income percentages between men and women within each racial group.
+
+What it shows: The figure compares the share of men and women earning at least $50,000 in each racial group. Each panel displays the sample size so readers can see how many people are represented.
+
+### The percentage of people earning at least $50,000 differs across age groups.
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "A bar chart compares the percentage of people earning at least $50,000 across six age bands, with percentages and sample sizes labeled."
+```
+
+Grammar line: I used bar length and a consistent percentage scale to compare income across age groups.
+
+What it shows: The figure shows how the percentage of people earning at least $50,000 changes across six age bands. Each bar includes the percentage and number of people in that age group.
+
+## Integrity audit
+
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|---|---|---|---|
+|Figure 1|            I4, I6, D3       |Used the same percentage scale in every racial panel |Makes comparisons                                               between groups fair and consistent |
+|Figure 2|            I4, I1, D3       |Added percentages and sample sizes to each bar |Makes the results easier to                                           compare and understand |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig1]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "GP13 faceted bar charts compare income rates by sex across racial groups, with sample sizes shown in panel labels."
+#|   - "Updated faceted bar charts compare income rates by sex across racial groups, with sample sizes displayed on individual bars."
+```
+
+How the change alters what a reader sees: The earlier version showed the income percentages by sex within each racial group. The updated version adds sample sizes to individual bars, making it easier to understand how many people are represented in each comparison.
+
+## Limits
+
+This project shows differences in income between demographic groups, but it does not prove that race, sex, or age causes those differences. Some racial groups have very small sample sizes, including Alaska Native alone (n = 1) and Native Hawaiian and Other Pacific Islander alone (n = 4 total). These small samples make their percentages less reliable. The dataset also does not explain every factor that may affect a person's income.
+
+## Why it matters
+
+Understanding income differences across demographic groups can help show where economic inequalities exist. Comparing income across sex, race, and age can help readers better understand patterns in earnings.
+
+## Sources
+
+ACS Income NC dataset. (n.d.). [Course-provided dataset].
+
+## Acknowledgments
+
+Dr.Ariel Cintrón-Arias
+
+## AI use
+
+I did not use AI for this project. 
+How I worked through problems: I used the example of previous projects
